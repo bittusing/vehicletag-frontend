@@ -83,6 +83,10 @@ export interface EndPointType {
   QR_SALE_UPDATE: string;
   QR_SALE_DELETE: string;
   ADMIN_ORDERS: string;
+  ADMIN_ME_ACCESS: string;
+  ADMIN_ROLES: string;
+  ADMIN_DEPARTMENTS: string;
+  ADMIN_STAFF: string;
   ADMIN_ENQUIRIES: string;
   ADMIN_PARTNER_APPLICATIONS: string;
   WALLET_ME: string;

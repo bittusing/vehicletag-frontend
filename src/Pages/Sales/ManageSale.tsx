@@ -119,6 +119,9 @@ const ManageSale = () => {
   // Fetch affiliate partners for filter dropdown
   useEffect(() => {
     const fetchPartners = async () => {
+      let role = "";
+      try { role = JSON.parse(localStorage.getItem("user") || "{}").role; } catch { /* ignore */ }
+      if (role === "Affiliate") return; // partners only see their own sales
       setLoadingPartners(true);
       try {
         const response = await getAffiliatePartners({ status: "active" });

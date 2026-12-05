@@ -6,7 +6,7 @@ export const handleLogout = () => {
     localStorage.removeItem("refreshToken");
     localStorage.removeItem("user");
     localStorage.removeItem("selectedMenu");
-    localStorage.removeItem("crm_status");
+    localStorage.removeItem("vt_access");
     localStorage.removeItem("crm_sources");
     localStorage.removeItem("crm_agents");
     localStorage.removeItem("crm_lostReason");

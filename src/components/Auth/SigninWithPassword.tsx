@@ -42,6 +42,7 @@ const SigninWithPassword = () => {
       LocalStorage.setStringData("refreshToken", data.refreshToken);
       LocalStorage.setStringData("accessToken", data.token);
       LocalStorage.setStringData("user", JSON.stringify(user));
+      localStorage.removeItem("vt_access");
 
       toast.success(`Welcome back ${user?.name}!`);
       navigate("/"); // Redirect to dashboard

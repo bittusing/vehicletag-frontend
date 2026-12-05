@@ -11,6 +11,7 @@ import "react-toastify/dist/ReactToastify.css";
 import UniversalLoader from "./components/CommonUI/Loader";
 import { useEffect, useState } from "react";
 import ForgotPassword from "./Pages/ForgotPassword/ForgotPassword";
+import RouteGuard from "./components/Utils/RouteGuard";
 
 export default function App() {
   const [loaderTime, setLoaderTime] = useState(true);
@@ -62,9 +63,14 @@ export default function App() {
           >
             <Route index element={<Overview />} />
             {navRoutes?.map((route, item) => {
+              const Page = route.component;
               const routProps = {
                 path: route.path,
-                Component: route.component,
+                element: (
+                  <RouteGuard path={route.path}>
+                    <Page />
+                  </RouteGuard>
+                ),
               };
               return <Route key={route.path + item} {...routProps} />;
             })}

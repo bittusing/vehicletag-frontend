@@ -107,6 +107,10 @@ export const END_POINT: EndPointType = {
   QR_SALE_DELETE: "qr/saleDelete",
   // Online store
   ADMIN_ORDERS: "admin/orders",
+  ADMIN_ME_ACCESS: "admin/me/access",
+  ADMIN_ROLES: "admin/roles",
+  ADMIN_DEPARTMENTS: "admin/departments",
+  ADMIN_STAFF: "admin/staff",
   ADMIN_ENQUIRIES: "admin/enquiries",
   ADMIN_PARTNER_APPLICATIONS: "admin/partner-applications",
   // Wallet Endpoints

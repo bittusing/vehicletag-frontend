@@ -1,79 +1,29 @@
-"use client";
-import GeneralSetting from "./Components/GeneralSetting";
-import DepartmentSetting from "./Components/DepartmentSetting";
-// import SubscriptionInfo from "./Components/SubscriptionInfo";
-import useScreenHook from "../../hooks/useScreenHook";
-import CRMFields from "./Components/CRMFields";
-import StorageInsights from "./Components/StorageInsight";
+import { useNavigate } from "react-router-dom";
+import { useEffect } from "react";
 import TabPanel from "../../components/TabPanel/TabPanel";
-import RolePermissions from "./Components/RolePermission";
-import { useParams } from "react-router-dom";
-import NotificationSettings from "./Components/NotificationSettings";
-import BlurScreenOverlay from "../../components/CommonUI/BlurScreenOverlay";
-import AccessControl from "./Components/AccessControl";
+import useAccess from "../../hooks/useAccess";
+import Departments from "../Team/Departments";
+import Employees from "../Team/Employees";
+import Roles from "../Team/Roles";
 
+/** Team & access: departments, employees and the ready-made roles. */
 const Settings: React.FC = () => {
-  const { id } = useParams();
-
-  const tabsData = [
-    {
-      tabName: "Company Details",
-      component: <GeneralSetting />,
-    },
-    { tabName: "Department", component: <DepartmentSetting /> },
-    { tabName: "CRM Field", component: <CRMFields /> },
-    // { tabName: "Subscription", component: <SubscriptionInfo /> },
-    { tabName: "Notification Settings", component: <NotificationSettings /> },
-    { tabName: "Access Control", component: <AccessControl /> },
-    // {
-    //   tabName: "Permission Settings",
-    //   component: (
-    //     // <BlurScreenOverlay
-    //     //   title="Permission Settings Coming Soon!"
-    //     //   message="We're working hard to bring you Permission Settings features."
-    //     //   submessage="Track and manage your permission settings in the next update."
-    //     // >
-    //       <RolePermissions />
-    //     // </BlurScreenOverlay>
-    //   ),
-    // },
-    // {
-    //   tabName: "Storage Insights",
-    //   component: (
-    //     <BlurScreenOverlay
-    //       title="Storage Management Coming Soon!"
-    //       message="We're working hard to bring you storage management features."
-    //       submessage="Track and manage your storage usage in the next update."
-    //     >
-    //       <StorageInsights />
-    //     </BlurScreenOverlay>
-    //   ),
-    // },
-  ];
-
-  const { deviceType } = useScreenHook();
+  const { access, can } = useAccess();
+  const navigate = useNavigate();
+  useEffect(() => { if (access && !can("staff", "read")) navigate("/", { replace: true }); }, [access]); // eslint-disable-line
 
   return (
-    <div className="rounded-lg bg-white p-3 pt-0 lg:p-6 lg:pl-0 shadow-md dark:bg-gray-800">
-      <div className="flex">
-        <div className="w-full">
-          {deviceType === "desktop" ? (
-            <TabPanel
-              tabsData={tabsData}
-              type="line"
-              tabPosition="left"
-              defaultActiveKey={id || "1"}
-            />
-          ) : (
-            <TabPanel
-              tabsData={tabsData}
-              type="line"
-              tabPosition="top"
-              defaultActiveKey={id || "1"}
-            />
-          )}
-        </div>
-      </div>
+    <div className="rounded-lg bg-white p-4 shadow-md dark:bg-gray-800 lg:p-6">
+      <h1 className="mb-1 text-xl font-bold">Team &amp; Access</h1>
+      <p className="mb-4 text-sm text-gray-500">Add employees to departments and give them a role. They see only what their role allows.</p>
+      <TabPanel
+        type="line"
+        tabsData={[
+          { tabName: "Employees", component: <Employees canWrite={can("staff", "write")} canEdit={can("staff", "edit")} /> },
+          { tabName: "Departments", component: <Departments canWrite={can("staff", "write")} canEdit={can("staff", "edit")} /> },
+          { tabName: "Roles & Permissions", component: <Roles /> },
+        ]}
+      />
     </div>
   );
 };

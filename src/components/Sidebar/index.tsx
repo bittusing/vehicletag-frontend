@@ -14,6 +14,8 @@ import useScrollIndicator, {
 } from "../CommonUI/ScrollIndicator";
 import { MenuGroup } from "./types";
 import { TbSparkles } from "react-icons/tb";
+import useAccess from "../../hooks/useAccess";
+import { Action } from "../../services/staffService";
 
 // Base menu structure - QR operations
 export const menuGroups: MenuGroup[] = [
@@ -112,7 +114,7 @@ export const menuGroups: MenuGroup[] = [
     menuItems: [
       {
         icon: <IoSettingsOutline className="text-2xl" />,
-        label: "Settings",
+        label: "Team & Access",
         route: "/settings",
       },
     ],
@@ -120,9 +122,36 @@ export const menuGroups: MenuGroup[] = [
 ];
 
 // Function to get role-based menu groups - QR Admin
-const getMenuGroups = (userRole: string | null): MenuGroup[] => {
-  if (userRole === "Super Admin" || userRole === "Admin" || userRole === "Support Admin") {
-    return menuGroups;
+// Which permission is needed to see each menu entry (staff roles only; Affiliates use their own menu)
+const ROUTE_PERMISSION: Record<string, [string, Action]> = {
+  "/": ["dashboard", "read"],
+  "/qr/tags": ["tags", "read"],
+  "/qr/generate": ["tags", "write"],
+  "/affiliate-partners": ["partners", "read"],
+  "/store/orders": ["orders", "read"],
+  "/store/partner-applications": ["partners", "read"],
+  "/store/enquiries": ["enquiries", "read"],
+  "/sales": ["sales", "read"],
+  "/sales/report": ["sales", "read"],
+  "/wallet": ["wallet", "read"],
+  "/wallet/management": ["wallet", "read"],
+  "/settings": ["staff", "read"],
+};
+
+const getMenuGroups = (
+  userRole: string | null,
+  can: (module: string, action?: Action) => boolean
+): MenuGroup[] => {
+  if (userRole && userRole !== "Affiliate") {
+    return menuGroups
+      .map((group) => ({
+        ...group,
+        menuItems: group.menuItems.filter((item) => {
+          const need = ROUTE_PERMISSION[item.route];
+          return !need || can(need[0], need[1]);
+        }),
+      }))
+      .filter((group) => group.menuItems.length > 0);
   }
   if (userRole === "Affiliate") {
     return menuGroups
@@ -164,19 +193,7 @@ const getMenuGroups = (userRole: string | null): MenuGroup[] => {
       .filter((group) => group.menuItems.length > 0);
   }
 
-  // Non super-admin users still see operations menu but settings are optional
-  return menuGroups
-    .map((group) =>
-      group.name === "SETUP"
-        ? {
-            ...group,
-            menuItems: group.menuItems.filter(
-              (item) => item.label !== "Settings"
-            ),
-          }
-        : group
-    )
-    .filter((group) => group.menuItems.length > 0);
+  return [];
 };
 
 interface SidebarProps {
@@ -188,6 +205,7 @@ const Sidebar: FC<SidebarProps> = ({ sidebarOpen, setSidebarOpen }) => {
   const [pageName, setPageName] = useLocalStorage("selectedMenu", "overview");
   const { navRef, isVisible, scrollToBottom } = useScrollIndicator();
   const [userRole, setUserRole] = useState<string | null>(null);
+  const { can } = useAccess();
 
   useEffect(() => {
     const userStr = localStorage.getItem("user");
@@ -201,7 +219,7 @@ const Sidebar: FC<SidebarProps> = ({ sidebarOpen, setSidebarOpen }) => {
     }
   }, []);
 
-  const currentMenuGroups = getMenuGroups(userRole);
+  const currentMenuGroups = getMenuGroups(userRole, can);
 
   return (
     <ClickOutside onClick={() => setSidebarOpen(false)}>

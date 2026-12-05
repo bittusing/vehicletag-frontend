@@ -14,6 +14,7 @@ import SalesReport from "../Pages/Sales/SalesReport";
 import MyWallet from "../Pages/Wallet/MyWallet";
 import WalletManagement from "../Pages/Wallet/WalletManagement";
 import Settings from "../Pages/Settings/Settings";
+import Profile from "../Pages/Profile/Profile";
 import Orders from "../Pages/Store/Orders";
 import PartnerApplications from "../Pages/Store/PartnerApplications";
 import Enquiries from "../Pages/Store/Enquiries";
@@ -98,6 +99,14 @@ const navRoutes = [
   {
     path: "settings",
     component: Settings,
+  },
+  {
+    path: "profile",
+    component: Profile,
+  },
+  {
+    path: "profile/settings",
+    component: Profile,
   },
 ];
 

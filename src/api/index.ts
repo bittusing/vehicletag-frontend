@@ -224,11 +224,6 @@ export const PutAuthAPI = async <T>(
   customHeaders: Record<string, string> = {}
   // navigate?: NavigateFunction
 ): Promise<ApiResponse<T>> => {
-  // TODO: Temporarily disabled
-  console.log('API Call Disabled (PUT):', endPoint, id, body);
-  return { data: {} as any, message: '', error: '' };
-  
-  /* ORIGINAL CODE - UNCOMMENT WHEN READY
   const header = tokenRequired ? await getAuthHeader() : "";
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
@@ -255,7 +250,6 @@ export const PutAuthAPI = async <T>(
   } catch (error) {
     return handleApiError(error);
   }
-  */
 };
 
 export const networkErrorAlert = (callback: () => void) => {
