@@ -58,6 +58,26 @@ export const menuGroups: MenuGroup[] = [
     ],
   },
   {
+    name: "ONLINE STORE",
+    menuItems: [
+      {
+        icon: <HiShoppingCart className="text-2xl" />,
+        label: "Online Orders",
+        route: "/store/orders",
+      },
+      {
+        icon: <FaUsers className="text-2xl" />,
+        label: "Partner Applications",
+        route: "/store/partner-applications",
+      },
+      {
+        icon: <FaUsers className="text-2xl" />,
+        label: "Enquiries",
+        route: "/store/enquiries",
+      },
+    ],
+  },
+  {
     name: "SALES",
     menuItems: [
       {
@@ -106,7 +126,7 @@ const getMenuGroups = (userRole: string | null): MenuGroup[] => {
   }
   if (userRole === "Affiliate") {
     return menuGroups
-      .filter((group) => group.name !== "SETUP")
+      .filter((group) => group.name !== "SETUP" && group.name !== "ONLINE STORE")
       .map((group) =>
         group.name === "QR OPERATIONS"
           ? {
@@ -195,14 +215,14 @@ const Sidebar: FC<SidebarProps> = ({ sidebarOpen, setSidebarOpen }) => {
         <div className="flex items-center justify-between gap-2 px-6 py-5.5 lg:py-6.5 xl:py-5">
           <Link to="/" className="flex items-center">
             <img
-              src={"/codersadda_logo_rect.png"}
-              alt="Coders Adda Logo"
+              src={"/images/logo/vehicletag-logo.png"}
+              alt="VEHICLETAG logo"
               className="dark:hidden"
               style={{ width: "auto", height: "60px" }}
             />
             <img
-              src={"/codersadda_logo_rect.png"}
-              alt="Coders Adda Logo"
+              src={"/images/logo/vehicletag-logo-white.png"}
+              alt="VEHICLETAG logo"
               className="hidden dark:block"
               style={{ width: "auto", height: "60px" }}
             />

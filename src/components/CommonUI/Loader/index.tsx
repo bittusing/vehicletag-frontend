@@ -102,7 +102,7 @@ const UniversalLoader = () => {
       <div>
         {/* <span className="text-4xl font-bold text-black">Connect CRM</span>
         <span className="text-4xl font-bold text-black">in partner with</span> */}
-        <span className="text-4xl font-bold text-black">Coders Adda</span>
+        <span className="text-4xl font-bold text-black">VEHICLETAG</span>
       </div>
     </div>
   );

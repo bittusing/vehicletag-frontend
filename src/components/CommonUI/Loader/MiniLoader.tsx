@@ -7,7 +7,7 @@ const MiniLoader = () => {
         <div className="loader" />
       </StyledWrapper>
       {/* <div>
-        <span className="text-4xl font-bold text-black">Connect CRM</span>
+        <span className="text-4xl font-bold text-black">VEHICLETAG</span>
       </div> */}
     </div>
   );

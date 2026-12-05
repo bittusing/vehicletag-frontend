@@ -706,7 +706,7 @@ export default function DepartmentSetting() {
           selectedOption={assignUserId}
           setSelectedOption={(value) => setAssignUserId(value)}
           showSearch
-          placeholder="Select any RedKaizen employee"
+          placeholder="Select any employee"
           required
         />
 

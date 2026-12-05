@@ -105,10 +105,14 @@ export const END_POINT: EndPointType = {
   QR_SALE_DETAIL: "qr/saleDetail",
   QR_SALE_UPDATE: "qr/saleUpdate",
   QR_SALE_DELETE: "qr/saleDelete",
+  // Online store
+  ADMIN_ORDERS: "admin/orders",
+  ADMIN_ENQUIRIES: "admin/enquiries",
+  ADMIN_PARTNER_APPLICATIONS: "admin/partner-applications",
   // Wallet Endpoints
-  WALLET_ME: "v1/wallet/me",
-  WALLET_WITHDRAW: "v1/wallet/withdraw",
-  WALLET_USER: "v1/wallet",
-  WALLET_TRANSACTION: "v1/wallet/transaction",
-  WALLET_MANUAL_CREDIT: "v1/wallet/manual-credit",
+  WALLET_ME: "wallet/me",
+  WALLET_WITHDRAW: "wallet/withdraw",
+  WALLET_USER: "wallet",
+  WALLET_TRANSACTION: "wallet/transaction",
+  WALLET_MANUAL_CREDIT: "wallet/manual-credit",
 } as const;

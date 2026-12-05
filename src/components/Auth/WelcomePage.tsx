@@ -8,14 +8,14 @@ export default function WelcomePage() {
           <Link className="mb-10 inline-block" to="/">
             <img
               className="hidden dark:block"
-              src={"/codersadda_logo_rect.png"}
-              alt="Coders Adda Logo"
+              src={"/images/logo/vehicletag-logo-white.png"}
+              alt="VEHICLETAG logo"
               style={{ width: "auto", height: "80px" }}
             />
             <img
               className="dark:hidden"
-              src={"/codersadda_logo_rect.png"}
-              alt="Coders Adda Logo"
+              src={"/images/logo/vehicletag-logo.png"}
+              alt="VEHICLETAG logo"
               style={{ width: "auto", height: "80px" }}
             />
           </Link>

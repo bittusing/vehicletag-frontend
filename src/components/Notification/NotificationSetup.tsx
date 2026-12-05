@@ -89,11 +89,11 @@ const NotificationSetup: React.FC = () => {
       onMessage(messaging, (payload) => {
         if (payload.notification) {
           new Notification(
-            payload.notification.title || "Connect CRM Notification",
+            payload.notification.title || "VEHICLETAG Notification",
             {
               body: payload.notification.body || "",
-              icon: payload.notification.icon || "/codersadda_logo_rect.png",
-              badge: "/codersadda_logo_rect.png",
+              icon: payload.notification.icon || "/vehicletag-icon.png",
+              badge: "/vehicletag-icon.png",
             }
           );
         }

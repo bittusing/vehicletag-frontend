@@ -58,8 +58,8 @@ const Header = (props: {
             <img
               width={32}
               height={32}
-              src={"/codersadda_logo_rect.png"}
-              alt="Coders Adda Logo"
+              src={"/vehicletag-icon.png"}
+              alt="VEHICLETAG logo"
               className="bg-white rounded-full p-1 w-10.5"
             />
           </Link>
