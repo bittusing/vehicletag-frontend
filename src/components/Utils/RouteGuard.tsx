@@ -8,6 +8,7 @@ const REQUIRED: Record<string, [string, Action]> = {
   "qr/tags/:shortCode/view": ["tags", "read"],
   "qr/tags/:shortCode/edit": ["tags", "edit"],
   "qr/generate": ["tags", "write"],
+  "activate/:shortCode": ["tags", "edit"],
   "affiliate-partners": ["partners", "read"],
   "affiliate-partners/add": ["partners", "write"],
   "affiliate-partners/:id/view": ["partners", "read"],
@@ -26,7 +27,7 @@ const REQUIRED: Record<string, [string, Action]> = {
   "settings": ["staff", "read"],
 };
 const AFFILIATE_PATHS = new Set([
-  "qr/tags", "qr/tags/:shortCode/view", "sales", "sales/add", "sales/:id/view", "wallet", "affiliate-partners/:id/tags", "profile", "profile/settings",
+  "qr/tags", "qr/tags/:shortCode/view", "activate/:shortCode", "sales", "sales/add", "sales/:id/view", "wallet", "affiliate-partners/:id/tags", "profile", "profile/settings",
 ]);
 
 export default function RouteGuard({ path, children }: { path: string; children: React.ReactNode }) {

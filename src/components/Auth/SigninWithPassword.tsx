@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { API } from "../../api";
 import { END_POINT } from "../../api/UrlProvider";
 import { toast } from "react-toastify";
@@ -9,6 +9,7 @@ import { LocalStorage } from "../../utils/localStorage";
 
 const SigninWithPassword = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [isLoading, setIsLoading] = useState(false);
   const [data, setData] = useState({
     remember: false,
@@ -45,7 +46,8 @@ const SigninWithPassword = () => {
       localStorage.removeItem("vt_access");
 
       toast.success(`Welcome back ${user?.name}!`);
-      navigate("/"); // Redirect to dashboard
+      const from = (location.state as { from?: { pathname?: string; search?: string } } | null)?.from;
+      navigate(from?.pathname && from.pathname !== "/login" ? `${from.pathname}${from.search || ""}` : "/"); // back to where they were going (e.g. a scanned tag)
     } catch (error: any) {
       localStorage.clear();
       toast.error(error || "Login failed. Please check your credentials.");

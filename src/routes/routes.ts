@@ -15,6 +15,7 @@ import MyWallet from "../Pages/Wallet/MyWallet";
 import WalletManagement from "../Pages/Wallet/WalletManagement";
 import Settings from "../Pages/Settings/Settings";
 import Profile from "../Pages/Profile/Profile";
+import ActivateTagPage from "../Pages/Qr/ActivateTagPage";
 import Orders from "../Pages/Store/Orders";
 import PartnerApplications from "../Pages/Store/PartnerApplications";
 import Enquiries from "../Pages/Store/Enquiries";
@@ -31,6 +32,10 @@ const navRoutes = [
   {
     path: "qr/tags/:shortCode/edit",
     component: EditTag,
+  },
+  {
+    path: "activate/:shortCode",
+    component: ActivateTagPage,
   },
   {
     path: "qr/generate",

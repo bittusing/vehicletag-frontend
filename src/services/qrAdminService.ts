@@ -294,8 +294,8 @@ export const requestActivationOtp = async (
 export const confirmTagActivation = async (
   payload: ConfirmActivationRequest
 ): Promise<ConfirmActivationResponse> => {
-  if (!payload.shortCode || !payload.otp || !payload.fullName || !payload.phone) {
-    throw new Error("Short code, OTP, full name, and phone are required");
+  if (!payload.shortCode || !payload.fullName || !payload.phone) {
+    throw new Error("Short code, full name, and phone are required");
   }
 
   const response = await API.postAuthAPI<ConfirmActivationResponse>(

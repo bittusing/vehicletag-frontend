@@ -20,6 +20,8 @@ import {
 } from "../../services/qrAdminService";
 import { TagItem, TagListFilters, TagStatus } from "../../types/qr";
 import ActivateTagModal from "../../components/Qr/ActivateTagModal";
+import useAccess from "../../hooks/useAccess";
+import { downloadBatch } from "../../services/stickerExport";
 
 const statusOptions: Array<{ label: string; value: TagStatus | "all" }> = [
   { label: "All statuses", value: "all" },
@@ -39,6 +41,12 @@ const formatDate = (date?: string) =>
 
 const TagManagement = () => {
   const navigate = useNavigate();
+  const { can } = useAccess();
+  const canExport = can("tags", "read");
+  const exportBatch = async (name: string) => {
+    toast.info("Preparing stickers, this can take up to a minute for large batches…");
+    try { await downloadBatch(name, "zip"); } catch (e) { toast.error((e as Error).message); }
+  };
   const [filters, setFilters] = useState<TagListFilters>({
     status: "all",
     page: 1,
@@ -157,10 +165,11 @@ const TagManagement = () => {
     //   render: (value, record) => value ?? `— (${record.shortCode})`,
     // },
     {
-      title: "Short Code",
+      title: "Tag ID",
       dataIndex: "shortCode",
       key: "shortCode",
       width: 140,
+      render: (v: string) => <b className="tracking-wider">{v.toUpperCase()}</b>,
     },
     // {
     //   title: "Short URL",
@@ -203,7 +212,17 @@ const TagManagement = () => {
       dataIndex: "batchName",
       key: "batchName",
       width: 180,
-      render: (value?: string) => value ?? "—",
+      render: (value?: string) =>
+        value ? (
+          <span>
+            {value}
+            {canExport && (
+              <Tooltip title="Download all stickers of this batch (ZIP)">
+                <a className="ml-2" onClick={() => void exportBatch(value)}>⬇ ZIP</a>
+              </Tooltip>
+            )}
+          </span>
+        ) : "—",
     },
     {
       title: "Assigned To",

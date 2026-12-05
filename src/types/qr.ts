@@ -248,6 +248,7 @@ export interface RequestOtpRequest {
 
 export interface RequestOtpResponse {
   message?: string;
+  otpRequired?: boolean;
   expiresAt?: string;
   otp?: string;
   tagId?: string;
@@ -256,7 +257,7 @@ export interface RequestOtpResponse {
 
 export interface ConfirmActivationRequest {
   shortCode: string;
-  otp: string;
+  otp?: string;
   fullName: string;
   phone: string;
   vehicleNumber: string;
