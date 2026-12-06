@@ -19,6 +19,7 @@ import { RiShoppingBag3Line, RiArrowUpCircleLine } from "react-icons/ri";
 import ReactApexChart from "react-apexcharts";
 import { ApexOptions } from "apexcharts";
 import dayjs from "dayjs";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useQrDashboard } from "../../hooks/useQrDashboard";
 import MiniLoader from "../CommonUI/Loader/MiniLoader";
@@ -38,6 +39,7 @@ interface StatCardProps {
   subtitle?: string;
   icon: React.ReactNode;
   accentColor: string;
+  to?: string;
 }
 
 interface ActivityTableItem extends DashboardActivityItem {
@@ -270,9 +272,13 @@ const StatCard = ({
   subtitle,
   icon,
   accentColor,
+  to,
 }: StatCardProps) => {
-  return (
-    <Card className="h-full shadow-1 dark:bg-gray-dark dark:text-white">
+  const card = (
+    <Card
+      hoverable={Boolean(to)}
+      className="h-full shadow-1 dark:bg-gray-dark dark:text-white"
+    >
       <Space align="start" size="large">
         <div
           className="flex h-12 w-12 items-center justify-center rounded-full text-xl text-white"
@@ -294,7 +300,24 @@ const StatCard = ({
       </Space>
     </Card>
   );
+  return to ? (
+    <Link to={to} className="block h-full" aria-label={`Open ${title}`}>
+      {card}
+    </Link>
+  ) : (
+    card
+  );
 };
+
+/** A number tile inside a card; links to the page that lists what the number counts. */
+const Tile = ({ to, children }: { to: string; children: React.ReactNode }) => (
+  <Link
+    to={to}
+    className="block rounded-md p-2 -m-2 transition hover:bg-gray-100 dark:hover:bg-white/5"
+  >
+    {children}
+  </Link>
+);
 
 const activityColumns: ColumnsType<ActivityTableItem> = [
   {
@@ -437,6 +460,11 @@ const recentSalesColumns: ColumnsType<SaleTableItem> = [
 
 const Overview = () => {
   const { summary, loading, error, refresh } = useQrDashboard();
+  const navigate = useNavigate();
+  const rowLink = (to?: string) => ({
+    onClick: () => to && navigate(to),
+    style: { cursor: to ? "pointer" : "default" },
+  });
 
   const cards = useMemo(() => {
     const totals = summary?.totals;
@@ -445,6 +473,7 @@ const Overview = () => {
     return [
       {
         title: "Total Tags",
+        to: "/qr/tags",
         value: formatCount(totals?.tags?.total),
         subtitle: "Across all states",
         icon: <FaQrcode />,
@@ -452,6 +481,7 @@ const Overview = () => {
       },
       {
         title: "Activated Tags",
+        to: "/qr/tags?status=activated",
         value: formatCount(totals?.tags?.activated),
         subtitle: `${formatCount(totals?.tags?.assigned)} assigned`,
         icon: <FaUsers />,
@@ -459,6 +489,7 @@ const Overview = () => {
       },
       {
         title: "Pending Activations",
+        to: "/qr/tags?status=assigned",
         value: formatCount(totals?.activations?.pending),
         subtitle: `${formatCount(
           totals?.activations?.completed
@@ -468,6 +499,7 @@ const Overview = () => {
       },
       {
         title: "Revenue Today",
+        to: "/sales/report",
         value: formatCurrency(sales?.revenueToday),
         subtitle: `Yesterday ${formatCurrency(sales?.revenueYesterday)}`,
         icon: <HiOutlineCurrencyRupee />,
@@ -475,6 +507,7 @@ const Overview = () => {
       },
       {
         title: "Total Sales",
+        to: "/sales/report",
         value: formatCount(sales?.totalSales),
         subtitle: `${formatCurrency(sales?.totalRevenue)} revenue`,
         icon: <RiShoppingBag3Line />,
@@ -482,6 +515,7 @@ const Overview = () => {
       },
       {
         title: "Pending Payments",
+        to: "/sales/report?paymentStatus=pending",
         value: formatCount(sales?.pendingPayments),
         subtitle: `${formatCount(sales?.affiliateSales)} affiliate sales`,
         icon: <FaUserShield />,
@@ -564,41 +598,42 @@ const Overview = () => {
         <Col xs={24} lg={12}>
           <Card
             title="Tag Health Snapshot"
+            extra={<Link to="/qr/tags">All tags</Link>}
             className="shadow-1 dark:bg-gray-dark dark:text-white"
           >
             <div className="grid gap-4 md:grid-cols-2">
-              <div>
+              <Tile to="/qr/tags?status=generated">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Generated Today
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCount(tagHealth?.generatedToday)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/qr/tags?status=assigned">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Assigned Today
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCount(tagHealth?.assignedToday)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/qr/tags?status=activated">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Activated Today
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCount(tagHealth?.activatedToday)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/qr/tags?status=assigned">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Pending Activation
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCount(tagHealth?.pendingActivation)}
                 </p>
-              </div>
+              </Tile>
             </div>
             <div className="mt-6">
               <p className="mb-2 text-sm text-gray-500 dark:text-gray-400">
@@ -614,26 +649,27 @@ const Overview = () => {
         <Col xs={24} lg={12}>
           <Card
             title="Sales Performance"
+            extra={<Link to="/sales/report">Sales report</Link>}
             className="shadow-1 dark:bg-gray-dark dark:text-white"
           >
             <div className="grid gap-4 md:grid-cols-3">
-              <div>
+              <Tile to="/sales/report">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Total Revenue
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCurrency(salesTotals?.totalRevenue)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/sales/report">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Average Order
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCurrency(salesTotals?.averageOrderValue)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/sales/report">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Revenue Today
                 </p>
@@ -643,31 +679,31 @@ const Overview = () => {
                 <p className="text-xs text-gray-500 dark:text-gray-400">
                   Yesterday {formatCurrency(salesTotals?.revenueYesterday)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/sales/report?saleType=online">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Online Sales
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCount(salesTotals?.onlineSales)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/sales/report?saleType=offline">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Offline Sales
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCount(salesTotals?.offlineSales)}
                 </p>
-              </div>
-              <div>
+              </Tile>
+              <Tile to="/sales/report">
                 <p className="text-sm text-gray-500 dark:text-gray-400">
                   Sales Yesterday
                 </p>
                 <p className="text-2xl font-semibold text-dark dark:text-white">
                   {formatCount(salesTotals?.salesYesterday)}
                 </p>
-              </div>
+              </Tile>
             </div>
             <div className="mt-6 space-y-4">
               <div>
@@ -715,6 +751,7 @@ const Overview = () => {
         <Col xs={24} xl={12}>
           <Card
             title="Top Affiliate Partners"
+            extra={<Link to="/affiliate-partners">View all</Link>}
             className="shadow-1 dark:bg-gray-dark dark:text-white"
           >
             <Table<AffiliateTableItem>
@@ -722,6 +759,7 @@ const Overview = () => {
               columns={affiliateColumns}
               dataSource={affiliateRows}
               pagination={false}
+              onRow={(r) => rowLink(r.partnerId ? `/affiliate-partners/${r.partnerId}/view` : undefined)}
               locale={{
                 emptyText: <Empty description="No affiliate data yet" />,
               }}
@@ -734,6 +772,7 @@ const Overview = () => {
         <Col xs={24} xl={12}>
           <Card
             title="Recent Activations"
+            extra={<Link to="/qr/tags?status=activated">View all</Link>}
             className="shadow-1 dark:bg-gray-dark dark:text-white"
           >
             <Table<ActivityTableItem>
@@ -741,6 +780,7 @@ const Overview = () => {
               columns={activityColumns}
               dataSource={activationsRows}
               pagination={false}
+              onRow={(r) => rowLink(r.shortCode ? `/qr/tags/${r.shortCode}/view` : undefined)}
               locale={{ emptyText: <Empty description="No activations yet" /> }}
             />
           </Card>
@@ -748,6 +788,7 @@ const Overview = () => {
         <Col xs={24} xl={12}>
           <Card
             title="Recent Sales"
+            extra={<Link to="/sales">View all</Link>}
             className="shadow-1 dark:bg-gray-dark dark:text-white"
           >
             <Table<SaleTableItem>
@@ -755,6 +796,7 @@ const Overview = () => {
               columns={recentSalesColumns}
               dataSource={salesRows}
               pagination={false}
+              onRow={(r) => rowLink(r.saleId ? `/sales/${r.saleId}/view` : undefined)}
               scroll={{ x: 600 }}
               locale={{ emptyText: <Empty description="No sales recorded yet" /> }}
             />

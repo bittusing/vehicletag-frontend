@@ -8,7 +8,7 @@ import {
 } from "@ant-design/icons";
 import dayjs, { Dayjs } from "dayjs";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import {
   getTagSales,
 } from "../../services/tagSaleService";
@@ -44,6 +44,9 @@ const formatCurrency = (amount?: number) => {
 
 const SalesReport = () => {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  const urlPayment = searchParams.get("paymentStatus");
+  const urlSaleType = searchParams.get("saleType");
   const [dateFilterType, setDateFilterType] = useState<DateFilterType>("all");
   const [customDateRange, setCustomDateRange] = useState<[Dayjs | null, Dayjs | null] | null>(null);
   const [selectedAffiliate, setSelectedAffiliate] = useState<string>("all");
@@ -251,6 +254,7 @@ const SalesReport = () => {
           </Tag>
         );
       },
+      defaultFilteredValue: urlSaleType ? [urlSaleType] : undefined,
       filters: [
         { text: "Online", value: "online" },
         { text: "Offline", value: "offline" },
@@ -293,6 +297,7 @@ const SalesReport = () => {
           </Tag>
         );
       },
+      defaultFilteredValue: urlPayment ? [urlPayment] : undefined,
       filters: [
         { text: "Pending", value: "pending" },
         { text: "Completed", value: "completed" },

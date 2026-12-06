@@ -12,7 +12,7 @@ import {
 import dayjs from "dayjs";
 import { debounce } from "lodash";
 import { toast } from "react-toastify";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 import {
   getAdminTags,
@@ -47,8 +47,10 @@ const TagManagement = () => {
     toast.info("Preparing stickers, this can take up to a minute for large batches…");
     try { await downloadBatch(name, "zip"); } catch (e) { toast.error((e as Error).message); }
   };
+  const [searchParams] = useSearchParams();
+  const urlStatus = searchParams.get("status") as TagStatus | null;
   const [filters, setFilters] = useState<TagListFilters>({
-    status: "all",
+    status: urlStatus && statusOptions.some((o) => o.value === urlStatus) ? urlStatus : "all",
     page: 1,
     limit: 10,
   });
