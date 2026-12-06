@@ -50,6 +50,7 @@ export interface TagItem {
   stickerUrl?: string;
   status: TagStatus;
   batchName?: string;
+  nfc?: boolean;
   metadata?: Record<string, unknown>;
   owner?: TagOwnerDetails;
   assignedTo?: TagAssignmentDetails | any; // Can be affiliate user object
@@ -114,6 +115,7 @@ export interface UserListResponse {
 export interface GenerateBulkRequest {
   count: number;
   batchName?: string;
+  nfc?: boolean;
   metadata?: Record<string, unknown>;
   assignedTo?: string;
   qrConfig?: {

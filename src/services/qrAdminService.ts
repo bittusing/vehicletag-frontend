@@ -90,6 +90,7 @@ const normalizeTagItem = (raw: Record<string, unknown>): TagItem => {
     stickerUrl: raw["stickerUrl"] as string | undefined,
     status,
     batchName: raw["batchName"] as string | undefined,
+    nfc: Boolean(raw["nfc"]),
     metadata: (raw["metadata"] as Record<string, unknown>) ?? {},
     owner,
     assignedTo: assignedDetails,

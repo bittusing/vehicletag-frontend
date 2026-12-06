@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Alert, Button, Card, Col, Form, Input, InputNumber, Row, Select, Space, Table } from "antd";
+import { Alert, Button, Card, Checkbox, Col, Form, Input, InputNumber, Row, Select, Space, Table } from "antd";
 import { DownloadOutlined, FileExcelOutlined, SendOutlined } from "@ant-design/icons";
 import { toast } from "react-toastify";
 import { generateBulkTags, getUserListForAssignment } from "../../services/qrAdminService";
@@ -25,6 +25,7 @@ const BulkGenerator = () => {
         count: values.count,
         batchName: values.batchName?.trim() || undefined,
         assignedTo: values.assignedTo || undefined,
+        nfc: !!values.nfc,
         metadata: values.metadata?.campaign ? { campaign: String(values.metadata.campaign) } : undefined,
       });
       if (!response?.tags?.length) throw new Error("No tags were created");
@@ -57,7 +58,7 @@ const BulkGenerator = () => {
             </ol>
           }
         />
-        <Form<GenerateBulkRequest> layout="vertical" form={form} onFinish={handleSubmit} initialValues={{ count: 100 }}>
+        <Form<GenerateBulkRequest> layout="vertical" form={form} onFinish={handleSubmit} initialValues={{ count: 100, nfc: false }}>
           <Row gutter={16}>
             <Col xs={24} md={8}>
               <Form.Item name="count" label="Number of tags" rules={[{ required: true, type: "number", min: 1, max: 2000, message: "Enter 1 to 2000" }]}>
@@ -78,6 +79,9 @@ const BulkGenerator = () => {
               </Form.Item>
             </Col>
           </Row>
+          <Form.Item name="nfc" valuePropName="checked" extra="Tick this to print the NFC badge and icon on every sticker of this batch. Leave it unticked for the standard QR-only sticker.">
+            <Checkbox>These are NFC tags (sticker shows the NFC icon)</Checkbox>
+          </Form.Item>
           <Button type="primary" icon={<SendOutlined />} htmlType="submit" loading={loading}>Generate</Button>
         </Form>
       </Card>
@@ -87,7 +91,7 @@ const BulkGenerator = () => {
           <Row gutter={24}>
             <Col xs={24} lg={12}>
               <img src={result.tags[0].stickerUrl || result.tags[0].qrUrl} alt="Sticker preview" className="w-full rounded-lg border border-gray-200 shadow-sm" />
-              <p className="mt-2 text-xs text-gray-500">Preview of the first sticker (ID {result.tags[0].shortCode.toUpperCase()}). Each sticker has its own QR and ID.</p>
+              <p className="mt-2 text-xs text-gray-500">{result.tags[0].nfc ? "NFC sticker. " : ""}Preview of the first sticker (ID {result.tags[0].shortCode.toUpperCase()}). Each sticker has its own QR and ID.</p>
             </Col>
             <Col xs={24} lg={12}>
               <Space direction="vertical" size="middle" className="w-full">
